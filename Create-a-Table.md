@@ -16,4 +16,4 @@ CREATE TABLE "table_name" IF NOT EXISTS (
 );
 ```
 
-See more about [Data Types here](Data-Types).## 
+See more about [some common data types here](Data-Types).
