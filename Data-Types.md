@@ -7,9 +7,7 @@ The length of a CHAR column is fixed to the length that you declare when you cre
 
 Example
 ```sql
-CREATE TABLE "table_name" (
-    name CHAR(25)
-)
+name CHAR(25)
 ```
 
 [VARCHAR](https://dev.mysql.com/doc/refman/5.7/en/char.html)
@@ -20,20 +18,37 @@ In contrast to CHAR, VARCHAR values are stored as a 1-byte or 2-byte length pref
 
 Example
 ```sql
-CREATE TABLE "table_name" (
-    name VARCHAR(25)
-)
+name VARCHAR(25)
 ```
 
 ## Numbers
-[DECIMAL](https://dev.mysql.com/doc/refman/5.7/en/precision-math-decimal-characteristics.html)(5, 2)
-  5 digits total, 2 digits after the decimal.
+[DECIMAL](https://dev.mysql.com/doc/refman/5.7/en/precision-math-decimal-characteristics.html)
+  The declaration syntax for a DECIMAL column is DECIMAL(M,D). The ranges of values for the arguments are as follows:
+  * M is the maximum number of digits (the precision). It has a range of 1 to 65.
+  * D is the number of digits to the right of the decimal point (the scale). It has a range of 0 to 30 and must be no larger than M.
+
+The maximum value of 65 for M means that calculations on DECIMAL values are accurate up to 65 digits.
+
+Example
+```sql
+salary DECIMAL(5, 2)
+```
+The above example would handle numbers from -999.99 - 999.99.
 
 [INT](https://dev.mysql.com/doc/refman/5.7/en/integer-types.html)
 
-[DOUBLE](https://dev.mysql.com/doc/refman/5.7/en/floating-point-types.html)
+Example
+```sql
+age INT
+```
 
-[FLOAT](https://dev.mysql.com/doc/refman/5.7/en/floating-point-types.html)
+[DOUBLE](https://dev.mysql.com/doc/refman/5.7/en/floating-point-types.html) and [FLOAT](https://dev.mysql.com/doc/refman/5.7/en/floating-point-types.html)
+
+Example
+```sql
+price DOUBLE
+price FLOAT
+```
 
 ## Dates/Times
 [DATE](https://dev.mysql.com/doc/refman/5.7/en/date-and-time-types.html)
