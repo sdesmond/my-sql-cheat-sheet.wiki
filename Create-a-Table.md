@@ -1,6 +1,9 @@
 # [Create a Table](https://dev.mysql.com/doc/refman/5.7/en/create-table.html)
+* [Simple Example](#simple-example)
+* [Primary Key](#primary-key)
+* [Foreign Key](#foreign-key)
 
-Simple example
+### Simple example
 ```sql
 CREATE TABLE "table_name" (
   name VARCHAR(100),
