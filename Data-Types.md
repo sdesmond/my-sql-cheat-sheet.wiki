@@ -77,9 +77,21 @@ Example
 last_modified TIMESTAMP
 ```
 
-Unix Timestamp?
+[TIME](https://dev.mysql.com/doc/refman/5.7/en/time.html)
 
-[TIME](https://dev.mysql.com/doc/refman/5.7/en/date-and-time-types.html)
+MySQL retrieves and displays TIME values in 'HH:MM:SS' format (or 'HHH:MM:SS' format for large hours values). TIME values may range from '-838:59:59' to '838:59:59'. The hours part may be so large because the TIME type can be used not only to represent a time of day (which must be less than 24 hours), but also elapsed time or a time interval between two events (which may be much greater than 24 hours, or even negative).
 
-[YEAR](https://dev.mysql.com/doc/refman/5.7/en/date-and-time-types.html)
+Example
+```sql
+meeting_time TIME
+```
+
+[YEAR](https://dev.mysql.com/doc/refman/5.7/en/year.html)
+
+MySQL displays YEAR values in YYYY format, with a range of 1901 to 2155, or 0000.
+
+Example
+```sql
+member_since YEAR
+```
 
