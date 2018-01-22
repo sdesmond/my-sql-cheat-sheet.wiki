@@ -2,6 +2,8 @@
 * [Show Triggers](#show-triggers)
 * [Delete a Trigger](#delete-a-trigger)
 
+### Word of Warning
+Triggers are hard to debug.  They're not really visible and can be creating/deleting data when you wouldn't normally expect it.
 
 ### Create a Trigger
 
@@ -61,6 +63,3 @@ SHOW TRIGGERS;
 ```sql
 DROP TRIGGER trigger_name;
 ```
-
-### Word of Warning
-Triggers are hard to debug.  They're not really visible and can be creating/deleting data when you wouldn't normally expect it.
