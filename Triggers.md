@@ -1,3 +1,10 @@
+* [Create a Trigger](#create-a-trigger)
+* [Show Triggers](#show-triggers)
+* [Delete a Trigger](#delete-a-trigger)
+
+
+### Create a Trigger
+
 Here's the basic outline:
 ```sql
 DELIMITER $$ # Change the delimiter so we can use ';' in the trigger syntax
@@ -43,4 +50,14 @@ CREATE TRIGGER capture_unfollow
 $$
 
 DELIMITER ;
+```
+
+## Show Triggers
+```sql
+SHOW TRIGGERS;
+```
+
+## Delete a Trigger
+```sql
+DROP TRIGGER trigger_name;
 ```
