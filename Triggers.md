@@ -52,12 +52,15 @@ $$
 DELIMITER ;
 ```
 
-## Show Triggers
+### Show Triggers
 ```sql
 SHOW TRIGGERS;
 ```
 
-## Delete a Trigger
+### Delete a Trigger
 ```sql
 DROP TRIGGER trigger_name;
 ```
+
+### Word of Warning
+Triggers are hard to debug.  They're not really visible and can be creating/deleting data when you wouldn't normally expect it.
