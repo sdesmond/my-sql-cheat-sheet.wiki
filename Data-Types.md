@@ -29,7 +29,7 @@ name VARCHAR(25)
 ## Some Useful [String Functions](https://dev.mysql.com/doc/refman/5.7/en/string-functions.html)
 This isn't everything, but here are a few common functions.
 
-[CONCAT](https://dev.mysql.com/doc/refman/5.7/en/string-functions.html#function_concat)
+[CONCAT(str1, str1, ...](https://dev.mysql.com/doc/refman/5.7/en/string-functions.html#function_concat)
 Returns the string that results from concatenating the arguments. May have one or more arguments. If all arguments are nonbinary strings, the result is a nonbinary string. If the arguments include any binary strings, the result is a binary string. A numeric argument is converted to its equivalent nonbinary string form. Returns `NULL` if any argument is `NULL`.
 
 ```sql
@@ -41,7 +41,7 @@ SELECT CONCAT('Average is ', 14.3);
     -> 'Average is 14.3'
 ```
 
-[CONCAT_WS](https://dev.mysql.com/doc/refman/5.7/en/string-functions.html#function_concat-ws)
+[CONCAT_WS(separator, str1, str2, ...](https://dev.mysql.com/doc/refman/5.7/en/string-functions.html#function_concat-ws)
 stands for Concatenate With Separator and is a special form of CONCAT(). The first argument is the separator for the rest of the arguments. The separator is added between the strings to be concatenated. The separator can be a string, as can the rest of the arguments. If the separator is `NULL`, the result is `NULL`.
 
 ```sql
@@ -50,6 +50,35 @@ SELECT CONCAT_WS(' ', 'Look', 'at', 'this', 'string', '!');
 SELECT CONCAT_WS('CAT', 'con', 'enation');
     -> 'conCATenation'
 ```
+
+[SUBSTRING(str, pos, len)](https://dev.mysql.com/doc/refman/5.7/en/string-functions.html#function_substring)
+The forms without a len argument return a substring from string str starting at position pos. The forms with a len argument return a substring len characters long from string str, starting at position pos. The forms that use FROM are standard SQL syntax. It is also possible to use a negative value for pos. In this case, the beginning of the substring is pos characters from the end of the string, rather than the beginning. A negative value may be used for pos in any of the forms of this function.
+
+For all forms of `SUBSTRING()`, the position of the first character in the string from which the substring is to be extracted is reckoned as 1.
+
+```sql
+SELECT SUBSTRING('Quadratically', 5);
+    -> 'ratically'
+SELECT SUBSTRING('foobarbar', 4);
+    -> 'barbar'
+SELECT SUBSTRING('Quadratically', 5, 6);
+    -> 'ratica'
+SELECT SUBSTRING('Sakila', -3);
+    -> 'ila'
+SELECT SUBSTRING('Sakila', -5, 3);
+    -> 'aki'
+SELECT SUBSTRING('Sakila', -4, 2);
+    -> 'ki'
+```
+
+[REPLACE(str, from_str, to_str)](https://dev.mysql.com/doc/refman/5.7/en/string-functions.html#function_replace)
+Returns the string str with all occurrences of the string from_str replaced by the string to_str. REPLACE() performs a case-sensitive match when searching for from_str.
+
+```sql
+SELECT REPLACE('The Commanders commanded the commoners', 'com', 'de'); # notice this is case sensitive.
+    -> 'The Commanders demanded the demoners' 
+```
+
 
 ## Numbers
 [DECIMAL](https://dev.mysql.com/doc/refman/5.7/en/precision-math-decimal-characteristics.html)
