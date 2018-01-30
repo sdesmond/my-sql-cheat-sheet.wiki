@@ -75,10 +75,19 @@ SELECT SUBSTRING('Sakila', -4, 2);
 Returns the string str with all occurrences of the string from_str replaced by the string to_str. REPLACE() performs a case-sensitive match when searching for from_str.
 
 ```sql
-SELECT REPLACE('The Commanders commanded the commoners', 'com', 'de'); # notice this is case sensitive.
-    -> 'The Commanders demanded the demoners' 
+SELECT REPLACE('The Commanders commanded common commands', 'com', 'de'); # notice this is case sensitive.
+    -> 'The Commanders demanded demon demands' 
 ```
 
+[CHAR_LENGTH(str)](https://dev.mysql.com/doc/refman/5.7/en/string-functions.html#function_char-length)
+Returns the length of the string str, measured in characters.
+
+```sql
+SELECT CHAR_LENGTH('Hello there');
+    -> 11
+```
+
+[The whole list is here.](https://dev.mysql.com/doc/refman/5.7/en/string-functions.html)
 
 ## Numbers
 [DECIMAL](https://dev.mysql.com/doc/refman/5.7/en/precision-math-decimal-characteristics.html)
