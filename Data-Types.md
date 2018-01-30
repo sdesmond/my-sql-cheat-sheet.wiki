@@ -26,6 +26,31 @@ Example
 name VARCHAR(25)
 ```
 
+## Some Useful [String Functions](https://dev.mysql.com/doc/refman/5.7/en/string-functions.html)
+This isn't everything, but here are a few common functions.
+
+[CONCAT](https://dev.mysql.com/doc/refman/5.7/en/string-functions.html#function_concat)
+Returns the string that results from concatenating the arguments. May have one or more arguments. If all arguments are nonbinary strings, the result is a nonbinary string. If the arguments include any binary strings, the result is a binary string. A numeric argument is converted to its equivalent nonbinary string form. Returns `NULL` if any argument is `NULL`.
+
+```sql
+SELECT CONCAT('My', 'S', 'Q', 'L');
+    ->'MySQL'
+SELECT CONCAT('My', NULL, 'QL');
+    -> NULL
+SELECT CONCAT('Average is ', 14.3);
+    -> 'Average is 14.3'
+```
+
+[CONCAT_WS](https://dev.mysql.com/doc/refman/5.7/en/string-functions.html#function_concat-ws)
+stands for Concatenate With Separator and is a special form of CONCAT(). The first argument is the separator for the rest of the arguments. The separator is added between the strings to be concatenated. The separator can be a string, as can the rest of the arguments. If the separator is `NULL`, the result is `NULL`.
+
+```sql
+SELECT CONCAT_WS(' ', 'Look', 'at', 'this', 'string', '!');
+    -> 'Look at this string !'
+SELECT CONCAT_WS('CAT', 'con', 'enation');
+    -> 'conCATenation'
+```
+
 ## Numbers
 [DECIMAL](https://dev.mysql.com/doc/refman/5.7/en/precision-math-decimal-characteristics.html)
   The declaration syntax for a DECIMAL column is DECIMAL(M,D). The ranges of values for the arguments are as follows:
