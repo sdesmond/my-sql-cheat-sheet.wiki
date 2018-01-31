@@ -27,14 +27,12 @@ WHERE age > 12;
 
 ### AND
 ```sql
-# Get everyone older than 12 and less than 18
 SELECT * FROM people
 WHERE age > 12 AND age < 18;
 ```
 
 ### OR
 ```sql 
-# Get everyone older than 12 and less than 18
 SELECT * FROM people
 WHERE favorite_color = 'Orange' OR favorite_color = 'Blue';
 ```
